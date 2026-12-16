@@ -1,6 +1,6 @@
 # Docs Assistant
 
-**Live demo: https://docs-assistant.vercel.app** (runs on a small daily budget; if it is used up, run it locally)
+**Live demo: https://docs-assistant-one.vercel.app** (runs on a small daily budget; if it is used up, run it locally)
 
 A chat assistant that answers questions from a documentation site and shows the proof. Every claim in an answer links to a quote from the docs. Code checks every quote word for word against the docs before the answer is shown, and highlights it in context. A quote that can't be found is removed.
 
