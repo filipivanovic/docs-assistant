@@ -1,0 +1,23 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+node_modules
+logs
+*.log
+.DS_Store
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# downloaded docs source and eval runs
+.docs-src
+/evals/results-*
+.vercel

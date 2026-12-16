@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f1ea;
+  --card: #fffdf8;
+  --ink: #16181d;
+  --muted: #5d6169;
+  --line: #ddd7cb;
+  --cobalt: #2340c9;
+  --cobalt-soft: #e4e8fb;
+  --mark: #ffe27a;
+  --mark-line: #e0b500;
+  --night: #14161c;
+  --night-2: #1d2029;
+  --night-line: #2c3040;
+  --night-ink: #e9e6de;
+  --night-muted: #9a9caa;
+  --ok: #17734a;
+  --ok-soft: #dff1e7;
+  --warn: #9a5b00;
+  --warn-soft: #fbeed4;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-mark: var(--mark);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-ink: var(--night-ink);
+  --color-night-muted: var(--night-muted);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Answer prose, rendered from Markdown */
+.prose-answer {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.prose-answer p {
+  margin: 0 0 0.85em;
+}
+.prose-answer ul,
+.prose-answer ol {
+  margin: 0 0 0.85em;
+  padding-left: 1.3em;
+}
+.prose-answer ul {
+  list-style: disc;
+}
+.prose-answer ol {
+  list-style: decimal;
+}
+.prose-answer li {
+  margin: 0.2em 0;
+}
+.prose-answer strong {
+  font-weight: 600;
+}
+.prose-answer a {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-answer :not(pre) > code {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-size: 0.84em;
+  background: #ece7dc;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-answer pre,
+.source-text {
+  font-variant-ligatures: none;
+}
+.prose-answer pre {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: var(--night);
+  color: var(--night-ink);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin: 0.2em 0 1em;
+  overflow-x: auto;
+}
+.prose-answer > :last-child {
+  margin-bottom: 0;
+}
+
+/* Citation markers inside answers */
+.cite {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.4em;
+  min-width: 1.35em;
+  padding: 0.2em 0.35em;
+  margin: 0 0.08em;
+  border-radius: 999px;
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.cite:hover,
+.cite[aria-pressed="true"] {
+  background: var(--cobalt);
+  color: white;
+}
+
+/* The highlighted quote in the source panel */
+mark.quote {
+  background: var(--mark);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--mark);
+  border-radius: 2px;
+  border-bottom: 2px solid var(--mark-line);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.scan {
+  animation: scan 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .scan {
+    animation: none;
+  }
+}
